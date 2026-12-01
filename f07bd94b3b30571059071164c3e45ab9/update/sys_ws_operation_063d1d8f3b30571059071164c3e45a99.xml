@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri/>
+        <enforce_acl/>
+        <http_method>POST</http_method>
+        <name>ticket</name>
+        <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+    // HBL Inbound: POST one ticket. Validate everything first; write only if valid.
+    var CATS = ['hardware', 'software', 'network', 'inquiry', 'database', 'password_reset',
+                'depot_systems', 'route_planning', 'warehouse_wms'];
+    var b;
+    try {
+        b = request.body.data;
+    } catch (e) {
+        return reject(['body is not valid JSON']);
+    }
+    if (!b || typeof b !== 'object' || Array.isArray(b)) return reject(['body must be one ticket object']);
+
+    var errs = [];
+    var id = String(b.external_id || '').trim();
+    if (!id) errs.push('external_id required');
+    if (!String(b.short_description || '').trim()) errs.push('short_description required');
+    ['impact', 'urgency'].forEach(function (f) {
+        if (['1', '2', '3'].indexOf(String(b[f] || '').trim()) < 0) errs.push(f + ' must be 1, 2 or 3');
+    });
+    if (CATS.indexOf(String(b.category || '').trim()) < 0) errs.push('unknown category');
+    if (errs.length) return reject(errs, id);
+
+    var inc = new GlideRecord('incident');
+    inc.addQuery('correlation_id', id);
+    inc.setLimit(1);
+    inc.query();
+    var isNew = !inc.next();
+    if (isNew) inc.initialize();
+    inc.setValue('correlation_id', id);
+    inc.setValue('short_description', String(b.short_description).trim());
+    inc.setValue('description', String(b.description || ''));
+    inc.setValue('category', String(b.category).trim());
+    inc.setValue('impact', String(b.impact).trim());
+    inc.setValue('urgency', String(b.urgency).trim());
+    if (b.caller_email) {
+        var u = new GlideRecord('sys_user');
+        if (u.get('email', String(b.caller_email))) inc.setValue('caller_id', u.getUniqueValue());
+    }
+    var sysId = isNew ? inc.insert() : (inc.update() ? inc.getUniqueValue() : null);
+    if (!sysId) {
+        gs.error('HBL Inbound: write failed for ' + id);
+        response.setStatus(500);
+        response.setBody({ status: 'error', errors: ['write failed'] });
+        return;
+    }
+    gs.info('HBL Inbound: ' + (isNew ? 'created ' : 'updated ') + inc.getValue('number') + ' for ' + id);
+    response.setStatus(isNew ? 201 : 200);
+    response.setBody({ status: isNew ? 'created' : 'updated', number: inc.getValue('number'), sys_id: sysId });
+
+    function reject(list, ref) {
+        gs.warn('HBL Inbound: rejected ' + (ref || '(no id)') + ': ' + list.join('; '));
+        response.setStatus(400);
+        response.setBody({ status: 'error', errors: list });
+    }
+})(request, response);
+]]></operation_script>
+        <operation_uri>/api/x_bett2_hbl_integ/hbl_tickets/ticket</operation_uri>
+        <produces>application/json</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/ticket</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description/>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-01 06:39:36</sys_created_on>
+        <sys_id>063d1d8f3b30571059071164c3e45a99</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ticket</sys_name>
+        <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name>sys_ws_operation_063d1d8f3b30571059071164c3e45a99</sys_update_name>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-01 06:39:36</sys_updated_on>
+        <web_service_definition display_value="HBL Tickets">6d3d5d8f2b3817103dcaf0f04391bfcf</web_service_definition>
+        <web_service_version/>
+    </sys_ws_operation>
+</record_update>

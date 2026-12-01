@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_register">
+    <sysevent_register action="INSERT_OR_UPDATE">
+        <caller_access/>
+        <derived_priority>100</derived_priority>
+        <description>TC-09: send incident update to external system (parm1 = attempt number)</description>
+        <event_name>x_bett2_hbl_integ.outbound.send</event_name>
+        <fired_by/>
+        <priority>100</priority>
+        <queue/>
+        <suffix/>
+        <sys_class_name>sysevent_register</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-01 06:34:11</sys_created_on>
+        <sys_id>8ffbd5cb3b30571059071164c3e45ab3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_bett2_hbl_integ.outbound.send</sys_name>
+        <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name>sysevent_register_8ffbd5cb3b30571059071164c3e45ab3</sys_update_name>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-01 06:34:11</sys_updated_on>
+        <table>incident</table>
+    </sysevent_register>
+</record_update>

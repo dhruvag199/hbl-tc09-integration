@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_transform_script">
+    <sys_transform_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <map display_value="HBL legacy ticket to Incident">5efbd9cb2b3817103dcaf0f04391bf32</map>
+        <order>100</order>
+        <script><![CDATA[(function runTransformScript(source, map, log, target) {
+    // HBL Import: validate each legacy row; skip invalid rows and log why.
+    var errs = [];
+    var id = String(source.u_external_id || '').trim();
+    var CATS = ['hardware', 'software', 'network', 'inquiry', 'database', 'password_reset',
+                'depot_systems', 'route_planning', 'warehouse_wms'];
+    var DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]) ([01]\d|2[0-3]):[0-5]\d$/;
+
+    if (!id) errs.push('external_id blank');
+    if (!String(source.u_short_description || '').trim()) errs.push('short_description missing');
+    ['impact', 'urgency'].forEach(function (f) {
+        var v = String(source['u_' + f] || '').trim();
+        if (['1', '2', '3'].indexOf(v) < 0) errs.push(f + ' not 1-3 (' + v + ')');
+    });
+    var cat = String(source.u_category || '').trim();
+    if (CATS.indexOf(cat) < 0) errs.push('unknown category (' + cat + ')');
+    var dt = String(source.u_opened_at || '').trim();
+    if (!DATE.test(dt)) errs.push('bad opened_at (' + dt + ')');
+
+    // Same external_id earlier in the same file = duplicate
+    if (id) {
+        var dup = new GlideRecord(source.getTableName());
+        dup.addQuery('sys_import_set', source.getValue('sys_import_set'));
+        dup.addQuery('u_external_id', id);
+        dup.addQuery('sys_import_row', '<', source.getValue('sys_import_row'));
+        dup.setLimit(1);
+        dup.query();
+        if (dup.hasNext()) errs.push('duplicate external_id in file');
+    }
+
+    if (errs.length) {
+        ignore = true;
+        var msg = 'HBL Import: skipped row ' + source.getValue('sys_import_row') + ' (' + (id || 'no id') + '): ' + errs.join('; ');
+        log.warn(msg);
+        gs.warn(msg);
+    }
+})(source, map, log, target);
+]]></script>
+        <sys_class_name>sys_transform_script</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-01 06:39:32</sys_created_on>
+        <sys_id>553dd98f3b30571059071164c3e45aa8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>onBefore</sys_name>
+        <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name>sys_transform_script_553dd98f3b30571059071164c3e45aa8</sys_update_name>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-01 06:39:32</sys_updated_on>
+        <when>onBefore</when>
+    </sys_transform_script>
+</record_update>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_package_dependency_m2m">
+    <sys_package_dependency_m2m action="INSERT_OR_UPDATE">
+        <dependency display_value="System Import Sets" source="com.glide.system_import_set">e49b6a272b0003103dcaf0f04391bf1c</dependency>
+        <min_version>1.0.0</min_version>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-01 06:33:56</sys_created_on>
+        <sys_id>c3ebd1cb3b30571059071164c3e45a75</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-01 06:33:56</sys_updated_on>
+    </sys_package_dependency_m2m>
+</record_update>

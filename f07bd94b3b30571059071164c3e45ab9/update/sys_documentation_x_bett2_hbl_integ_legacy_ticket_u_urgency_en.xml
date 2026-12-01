@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="u_urgency" label="Urgency" language="en" table="x_bett2_hbl_integ_legacy_ticket">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>u_urgency</element>
+            <help/>
+            <hint/>
+            <label>Urgency</label>
+            <language>en</language>
+            <name>x_bett2_hbl_integ_legacy_ticket</name>
+            <plural>Urgencies</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+            <sys_created_on>2026-12-01 06:34:06</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Urgency</sys_name>
+            <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+            <sys_update_name>sys_documentation_x_bett2_hbl_integ_legacy_ticket_u_urgency_en</sys_update_name>
+            <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+            <sys_updated_on>2026-12-01 06:34:06</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

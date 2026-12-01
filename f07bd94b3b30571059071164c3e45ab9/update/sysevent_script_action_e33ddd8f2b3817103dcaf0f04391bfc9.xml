@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sysevent_script_action">
+    <sysevent_script_action action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition_script/>
+        <description/>
+        <event_name>x_bett2_hbl_integ.outbound.send</event_name>
+        <name>HBL - Send outbound with retry</name>
+        <order>100</order>
+        <script><![CDATA[(function () {
+    // HBL Outbound: send the incident update; retry after 1, 2, 4 minutes; then give up.
+    var WAIT_MIN = [1, 2, 4];               // wait before retry 1, 2, 3
+    var attempt = parseInt(event.parm1, 10) || 1;
+    var endpoint = gs.getProperty('x_bett2_hbl_integ.outbound.endpoint');
+    var payload = {
+        number: current.getValue('number'),
+        correlation_id: current.getValue('correlation_id'),
+        state: current.state.getDisplayValue(),
+        priority: current.priority.getDisplayValue(),
+        short_description: current.getValue('short_description'),
+        updated_on: current.getValue('sys_updated_on'),
+        attempt: attempt
+    };
+    var status = 0, err = '';
+    try {
+        var rm = new sn_ws.RESTMessageV2('x_bett2_hbl_integ.HBL external ticket update', 'send_update');
+        rm.setStringParameterNoEscape('endpoint', endpoint);
+        rm.setStringParameterNoEscape('payload', JSON.stringify(payload));
+        rm.setHttpTimeout(10000);
+        var res = rm.execute();
+        status = res.getStatusCode();
+        if (status < 200 || status > 299) err = res.getErrorMessage() || String(res.getBody()).substring(0, 200);
+    } catch (e) {
+        err = String(e.message || e);
+    }
+
+    var tag = current.getValue('number') + ' attempt ' + attempt + ' (HTTP ' + status + ')';
+    if (status >= 200 && status <= 299) {
+        gs.info('HBL Outbound: sent ' + tag);
+        return;
+    }
+    if (attempt <= WAIT_MIN.length) {
+        var when = new GlideDateTime();
+        when.addSeconds(WAIT_MIN[attempt - 1] * 60);
+        gs.eventQueueScheduled('x_bett2_hbl_integ.outbound.send', current, String(attempt + 1), '', when);
+        gs.warn('HBL Outbound: failed ' + tag + ' ' + err + '; retry in ' + WAIT_MIN[attempt - 1] + ' min');
+        return;
+    }
+    gs.error('HBL Outbound: gave up ' + tag + ' after 3 retries. ' + err);
+    var inc = new GlideRecord('incident');
+    if (inc.get(current.getUniqueValue())) {
+        inc.work_notes = 'Outbound sync failed after 3 retries (last HTTP ' + status + ').';
+        inc.update();
+    }
+})();
+]]></script>
+        <synchronous>false</synchronous>
+        <sys_class_name>sysevent_script_action</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-01 06:39:42</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>e33ddd8f2b3817103dcaf0f04391bfc9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HBL - Send outbound with retry</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name>sysevent_script_action_e33ddd8f2b3817103dcaf0f04391bfc9</sys_update_name>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-01 06:39:42</sys_updated_on>
+    </sysevent_script_action>
+</record_update>
