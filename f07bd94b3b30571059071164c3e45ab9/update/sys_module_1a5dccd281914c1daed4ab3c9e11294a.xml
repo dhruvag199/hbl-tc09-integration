@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[{
+  "name": "hbl-integration",
+  "version": "1.0.0",
+  "description": "TC-09 STRY0010273: Harbourline ticket integration (import, inbound REST, outbound REST with retry)",
+  "license": "UNLICENSED",
+  "imports": {
+    "#now:*": "./@types/servicenow/fluent/*/index.js"
+  },
+  "scripts": {
+    "build": "now-sdk build",
+    "deploy": "now-sdk install",
+    "transform": "now-sdk transform",
+    "types": "now-sdk dependencies"
+  },
+  "devDependencies": {
+    "@servicenow/sdk": "4.9.0",
+    "@servicenow/glide": "27.0.5"
+  }
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_bett2_hbl_integ/hbl-integration/1.0.0/package.json</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:21</sys_created_on>
+        <sys_id>1a5dccd281914c1daed4ab3c9e11294a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_bett2_hbl_integ/hbl-integration/1.0.0/package.json</sys_name>
+        <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name>sys_module_1a5dccd281914c1daed4ab3c9e11294a</sys_update_name>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:21</sys_updated_on>
+    </sys_module>
+</record_update>

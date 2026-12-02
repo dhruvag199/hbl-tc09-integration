@@ -1,0 +1,1392 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <annotation/>
+        <attributes>timeFromCreateToActivate=21000</attributes>
+        <authored_on_release_version/>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>TC-09 / STRY0010273. When an HBL incident changes state or priority, send the update; retry 1/2/4 min.</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source>fluent</generation_source>
+        <internal_name>hbl_sdk__outbound_sync_with_retry</internal_name>
+        <label_cache>[{"name":"Updated_1.current.sys_id","label":"Trigger - Record Updated➛incident Record➛Sys Id","type":"string","base_type":"string","usedInstances":{"8b5ddab6-2153-4456-bc2d-3eb3127b55d4":["incident_sys_id"],"9d5e7620-eee2-4664-87a9-3dc5fde89f28":["incident_sys_id"],"e09f9040-6c9a-42dc-8210-db4215a04aad":["incident_sys_id"],"523dad76-d588-465f-bea0-5668746bb336":["incident_sys_id"]},"attributes":{}},{"name":"8b5ddab6-2153-4456-bc2d-3eb3127b55d4.ok","label":"8b5ddab6-2153-4456-bc2d-3eb3127b55d4➛ok","type":"boolean","base_type":"boolean","usedInstances":{"2b9f5988-1071-4a79-865a-d123a137b7a8":["condition"]},"attributes":{}},{"name":"9d5e7620-eee2-4664-87a9-3dc5fde89f28.ok","label":"9d5e7620-eee2-4664-87a9-3dc5fde89f28➛ok","type":"boolean","base_type":"boolean","usedInstances":{"5d2fdfaf-19d0-46be-87cc-bf1b8c69e0ed":["condition"]},"attributes":{}},{"name":"e09f9040-6c9a-42dc-8210-db4215a04aad.ok","label":"e09f9040-6c9a-42dc-8210-db4215a04aad➛ok","type":"boolean","base_type":"boolean","usedInstances":{"fdf040fe-0929-4046-8b7b-c7ed21b5e37a":["condition"]},"attributes":{}}]</label_cache>
+        <master_snapshot>263b4f533b305b1059071164c3e45af7</master_snapshot>
+        <master_snapshot_digest/>
+        <name>HBL SDK - Outbound sync with retry</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>473b8f533b305b1059071164c3e45ae7</remote_trigger_id>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:20</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>ebb1ec91a3f54cceb9ce4273fdefd34d</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>HBL SDK - Outbound sync with retry</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name>sys_hub_flow_ebb1ec91a3f54cceb9ce4273fdefd34d</sys_update_name>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:44</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=ebb1ec91a3f54cceb9ce4273fdefd34d"/>
+    <sys_variable_value action="delete_multiple" query="document_key=ebb1ec91a3f54cceb9ce4273fdefd34d"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="incident">correlation_idISNOTEMPTY^stateVALCHANGES^ORpriorityVALCHANGES<item endquery="false" field="correlation_id" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
+            <item endquery="false" field="state" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+            <item display_value="-- None --" endquery="false" field="priority" goto="false" newquery="false" operator="VALCHANGES" or="true" value=""/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>false</on_insert>
+        <on_update>true</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:44</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>473b8f533b305b1059071164c3e45ae7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:44</sys_updated_on>
+        <table>incident</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any","run_on_extended":"false"}</data>
+        <identifier>ebb1ec91a3f54cceb9ce4273fdefd34d</identifier>
+        <identifier_type>flow</identifier_type>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:44</sys_created_on>
+        <sys_id>033b8f533b305b1059071164c3e45ae9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:44</sys_updated_on>
+        <trigger display_value="">473b8f533b305b1059071164c3e45ae7</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=ebb1ec91a3f54cceb9ce4273fdefd34d^sys_idNOT IN033b8f533b305b1059071164c3e45ae9"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=ebb1ec91a3f54cceb9ce4273fdefd34d"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=ebb1ec91a3f54cceb9ce4273fdefd34d"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=ebb1ec91a3f54cceb9ce4273fdefd34d^sys_idNOT IN353b4f533b305b1059071164c3e45a1d,3d3b4f533b305b1059071164c3e45a05,f93b0f533b305b1059071164c3e45af1"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,co_type_name=FDCollection,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</model>
+        <model_id>ebb1ec91a3f54cceb9ce4273fdefd34d</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_ebb1ec91a3f54cceb9ce4273fdefd34d</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:39</sys_created_on>
+        <sys_id>353b4f533b305b1059071164c3e45a1d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:39</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=353b4f533b305b1059071164c3e45a1d"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</model>
+        <model_id>ebb1ec91a3f54cceb9ce4273fdefd34d</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_ebb1ec91a3f54cceb9ce4273fdefd34d</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:39</sys_created_on>
+        <sys_id>3d3b4f533b305b1059071164c3e45a05</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:39</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=3d3b4f533b305b1059071164c3e45a05"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</model>
+        <model_id>ebb1ec91a3f54cceb9ce4273fdefd34d</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_ebb1ec91a3f54cceb9ce4273fdefd34d</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:39</sys_created_on>
+        <sys_id>f93b0f533b305b1059071164c3e45af1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:39</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=f93b0f533b305b1059071164c3e45af1"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=ebb1ec91a3f54cceb9ce4273fdefd34d"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ebb1ec91a3f54cceb9ce4273fdefd34d"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=ebb1ec91a3f54cceb9ce4273fdefd34d^sys_idNOT INbe0716848fa141b4bcac2f4e82591de3"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</flow>
+        <generation_source/>
+        <name>Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:20</sys_created_on>
+        <sys_id>be0716848fa141b4bcac2f4e82591de3</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:40</sys_updated_on>
+        <trigger_definition display_value="Updated">bb695e60c31322002841b63b12d3aea5</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/+1YbW/bNhD+K4I+bYAHtF/zLWuT1kCaDLHXYShagSZPNlGa9MiTHS3If99RoixFklu1lpcNzSebx5d77u55+KIP9zFauVyCnWqHTHOY5W4q4rM4nsSKLUDR3zlbKKC21AhWMzXPN0Bm9OZEs7XvE7ABLUBjOZWvjORwJR21P3ycxGumBUNj8/gMbQaTOLVmPYf1RjGktVKmHBmNFWDjs5cvXkziYt3ghBbcMpX5ttRcFm7IpXQ0PX/f7eErqYQFXfreMEtroV/5vhNTyw32hBZQESa4Qx+k2ANuhBUsFpi40SpvDLlz8m8o5mcOkkaiwoh0tjK7W0iBEHO4lLpwFzqV4UztWwypWosMwVEsDw/7HFxKUKFojlu5wXOOclsl9mEypMq3mY7+WIGOfndgo6J0nZIvFaU4UWXf8JJXgX6t5kWRG9BCcWymkx0hSyh/tvJeEaJLhGEE6A33Sw6xJwX/VWrETGx9mX0evd7iU3FlBs5J438RpV52GVOy4itsuY/TWsU0nZWIKP6r4NDnLfJeU2PLik3rgRUKP2G6ZstAgnQGCjg2apLSzEbrnaRpBLqOfA9DG50MgXJt9C+nRbIwuGq6rzz/SvZHSSC+HYLjjsTzfWpui8ntObJ9HFtLv8H6LRru0vCwc2wR80fWcKrMjkh0vGyZzjsk9WtLTbzMI25o+TscURYkAVhak2lxyO/jEWOpkfHPX3Zbj4h+EpCyTOHPTy0/j422s6bymnG09dfsG6jCmki9bp81V6fqRkcXIeiouIW64+VXYG0RkrZDnllKABZHQ5XoCCufo0nRW7re6ZRsQKgu2E+qAzrU93yrtVDhb8mgMg9UQG9ZD/p+FkSZuVdGC4nljamtgarLneStEUrDGwAqQnBDnKWJ0l8CxXR2fTO/ePfb/M9PFAbC+/OrV2/Pr99czD7d3G6sNFZiXhu7RDp2uQEEbKaxJzDsyejJGBfe999LuB3T6BI0CRMiaSDeb3JrI0C9bvAhsIxOmk2GLn5osIVUt3/cn/K1PNrzp+8eRZd9f4fyb9ERd22jITFp78NGplFIAO1lizzCFRAKRac5rVXgGPP40MaXqQ3mtYmoI7L/Cpxx3jfFx4LuI6csaWtPKI3f/Jni8Pum5fz5fKnTNy9HHS/OTMu/Mkj4iulleYOq2HpJGgXGV1E5JCqHjKpW3voIwcdcHrZg805A3hhlG+EFMJ4vpnYsd52Nh1TuBR/ui2QgauuSzE8m7epkcWhp5DJvqDoUpCXrYB2o65qYh/39X4Q8XLcf/wFjJ8yddBgAAA==</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=ebb1ec91a3f54cceb9ce4273fdefd34d^sys_idNOT IN315eb64daafa4cd488c3972c01d01bf9,51fb19ea0c13436f8e530d3be7d7fd20,523dad76d588465fbea05668746bb336,8b5ddab621534456bc2d3eb3127b55d4,9d5e7620eee2466487a93dc5fde89f28,d697423be4124910a1fefe2236680bea,e09f90406c9a42dc8210db4215a04aad"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Wait For Message">605d0ab8931012105cd18166448918db</action_type>
+        <action_type_parent display_value="">605d0ab8931012105cd18166448918db</action_type_parent>
+        <attributes>timeFromCreateToActivate=21000</attributes>
+        <comment/>
+        <compiled_snapshot>605d0ab8931012105cd18166448918db</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</flow>
+        <generation_source/>
+        <order>9</order>
+        <parent_ui_id>fdf040fe-0929-4046-8b7b-c7ed21b5e37a</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:20</sys_created_on>
+        <sys_id>315eb64daafa4cd488c3972c01d01bf9</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:26:21</sys_updated_on>
+        <ui_id>315eb64d-aafa-4cd4-88c3-972c01d01bf9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2VXWvbMBSG/0rQ1QZxJn/EsXM3mgUG6wpb2ptSzLElJQJZdm25bVb633dku/lo2qywdTcb5CI65+joPa/0JJf3REPOyZTkvK5hycmQ3IBqbGSVqkTzG15hjMm6VLC+eCZVQoUdDH6f3pNsJRWruCbTy6shkQxrw2jMKKRR7LvU9Vw6zpgbuWEYBFHsRsyeqCDlCktPNxoORJl1aQO1qaReJqJRKmmMiPrMl77B9zY9eDfH/OB8MXei91hRVMyqc4eE3xmuGUdZAlTNhyQHzcAU1ZpMTdVgoOLAzrRabypWUhvsTGztXS1/oApvPLaFguOgGe+Sm2XSW9WFxQwMoKomM03Vl2arQma87ixiXECjzMlurCs4K40sdLfFQKoedxeqyfXXzh+yafB4MxhpahTBSzuold7PIb6vittvjyrnUree9ElVZKA2KzBoY9oYq+eeNHLxovdd7rj7XPEchSQ5lKXdX1bFjWwPx1ny0VLhYiRUcYuia7nUI8js4CO8FxjNMT5rwxdQSevCKbZp310jz7W8bvhn+8hS6jKII+5AyEMnCEPhxNSbOCl4Ey+IMk8ITh6GpF7XJwrqeusfXlxy3djpOzd735LOerslq2RpPqKoG95b9DDcYMO1FZUYmfOiMTv0uIfU2Bf2CmDgKDDc3wHmU3v6YHv6S6p6fNKiUBz0E2oWqOvD3A62hcU7DksfeQ0tAf0XYdk6vc/Intd/BQ2RQjphk9Bh1PMRDT9wIHVjxx/HaTz2YuG58Zug8QwT8YQ61MXPgNIpDaaUHlISDE6lbv38NSoePYoK7KCyeMrIARyt3QlrKmjf0j4js224J8T/T8hvEXJg9z4oO4a/FSYr3DeDdb39ad4DJ0QwBI9cBzEBJ2Asw3+XYOyMUz8UKfWEL/4kOFc/Aa/kwqWMCQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=315eb64daafa4cd488c3972c01d01bf9"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Wait For Message">605d0ab8931012105cd18166448918db</action_type>
+        <action_type_parent display_value="">605d0ab8931012105cd18166448918db</action_type_parent>
+        <attributes>timeFromCreateToActivate=21000</attributes>
+        <comment/>
+        <compiled_snapshot>605d0ab8931012105cd18166448918db</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id>5d2fdfaf-19d0-46be-87cc-bf1b8c69e0ed</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:20</sys_created_on>
+        <sys_id>51fb19ea0c13436f8e530d3be7d7fd20</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:26:20</sys_updated_on>
+        <ui_id>51fb19ea-0c13-436f-8e53-0d3be7d7fd20</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2VXWvbMBSG/0rQ1QZxJn/EsXM3mgUG6wpb2ptSzLElJQJZdm25bVb633dku/lo2qywdTcb5CI65+joPa/0JJf3REPOyZTkvK5hycmQ3IBqbGSVqkTzG15hjMm6VLC+eCZVQoUdDH6f3pNsJRWruCbTy6shkQxrw2jMKKRR7LvU9Vw6zpgbuWEYBFHsRsyeqCDlCktPNxoORJl1aQO1qaReJqJRKmmMiPrMl77B9zY9eDfH/OB8MXei91hRVMyqc4eE3xmuGUdZAlTNhyQHzcAU1ZpMTdVgoOLAzrRabypWUhvsTGztXS1/oApvPLaFguOgGe+Sm2XSW9WFxQwMoKomM03Vl2arQma87ixiXECjzMlurCs4K40sdLfFQKoedxeqyfXXzh+yafB4MxhpahTBSzuold7PIb6vittvjyrnUree9ElVZKA2KzBoY9oYq+eeNHLxovdd7rj7XPEchSQ5lKXdX1bFjWwPx1ny0VLhYiRUcYuia7nUI8js4CO8FxjNMT5rwxdQSevCKbZp310jz7W8bvhn+8hS6jKII+5AyEMnCEPhxNSbOCl4Ey+IMk8ITh6GpF7XJwrqeusfXlxy3djpOzd735LOerslq2RpPqKoG95b9DDcYMO1FZUYmfOiMTv0uIfU2Bf2CmDgKDDc3wHmU3v6YHv6S6p6fNKiUBz0E2oWqOvD3A62hcU7DksfeQ0tAf0XYdk6vc/Intd/BQ2RQjphk9Bh1PMRDT9wIHVjxx/HaTz2YuG58Zug8QwT8YQ61MXPgNIp9aaUHlLiDU6lbv38NSoePYoK7KCyeMrIARyt3QlrKmjf0j4js224J8T/T8hvEXJg9z4oO4a/FSYr3DeDdb39ad4DJ0QwBI9cBzEBJ2Asw3+XYOyMUz8UKfWEL/4kOFc/AemkATqMCQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=51fb19ea0c13436f8e530d3be7d7fd20"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="HBL Send outbound update">e03bcb533b305b1059071164c3e45a1a</action_type>
+        <action_type_parent display_value="HBL Send outbound update">b32d160099ad46bfa54b794d9395b3e5</action_type_parent>
+        <attributes>timeFromCreateToActivate=21000</attributes>
+        <comment/>
+        <compiled_snapshot>e03bcb533b305b1059071164c3e45a1a</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</flow>
+        <generation_source/>
+        <order>10</order>
+        <parent_ui_id>fdf040fe-0929-4046-8b7b-c7ed21b5e37a</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:20</sys_created_on>
+        <sys_id>523dad76d588465fbea05668746bb336</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:26:21</sys_updated_on>
+        <ui_id>523dad76-d588-465f-bea0-5668746bb336</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1STWvcMBD9K0VnY+zYTlvfQkIg0DbQtLmEYMbyeFcgy6o+NnGX/e8drWV3S2jJoYceetTozcx7b97DnikYkNVMKC46VK6xk21ExxK2A+nDz37/VXfgsGvylHtjCJTOoMOBYJ2wWsJ0/zq0BkP7HBpW7xnfCtkRgtUPjwmjpTWDd0XL26oo2iKr2jyr3mdv8/y85AWWFZxlNEJCi5KgN5Hxm5Xxb6W4SYcP64xQm/j+EMfcLcXRdIFWnjB8dqg6JD49SIsJG0CRptFMrHbGU8EgdLdKTitiK5SjYSxgn634TuvKLOB6JIEc57/12UTX5nJ/BQ6Ih+fOmwjl21FwtLM1Hfbgpbs8rc2AW+3EqOYWB61cukfpB/Vp9oOtA5YjUcVbIoE66AzMo4z+bjs+fV5YXgt1tCR+ypGDXF/gyLjWu8Bnz1DiECwfQGuys9Fm3IljM3EZ0o2kR9rL8YmWWrFRKfBAPCVbIb2m+tWxfA9GBBUfaQw1E03x5ZfbHRJGV72UYO1PdWRr880HbrPWqKqZjQkt3AjtLmjlDqOAQ7JGn5TgoN1J5MuXuS5fEd6i/FN4q/OT8F6sO1+QiGGlQOHm6MFpWm/Waozr2f+4/otxXa739/L6+ANKkRb6rAUAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=523dad76d588465fbea05668746bb336"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="HBL Send outbound update">e03bcb533b305b1059071164c3e45a1a</action_type>
+        <action_type_parent display_value="HBL Send outbound update">b32d160099ad46bfa54b794d9395b3e5</action_type_parent>
+        <attributes>timeFromCreateToActivate=21000</attributes>
+        <comment/>
+        <compiled_snapshot>e03bcb533b305b1059071164c3e45a1a</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:20</sys_created_on>
+        <sys_id>8b5ddab621534456bc2d3eb3127b55d4</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:26:20</sys_updated_on>
+        <ui_id>8b5ddab6-2153-4456-bc2d-3eb3127b55d4</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1STWvcMBD9K0VnY+x4nba+hYRAoG2gaXMJwYzl8a5AllV9bOKa/e8drWV3S2jJoYceetTozcx7b97DxBT0yComFBctKlfb0daiZQnbg/ThZ5q+6hYctnWecm8MgdIZdDgQrBVWSxjvX4fWYGifQ8OqifGdkC0hWPXwmDBaWjF4VzS8KYuiKbKyybPyffY2z883vMBNCWcZjZDQoCToTWT8ZmX8Wylu1OHDOiPUNr4/xDF3S3EwbaCVJwyfHaoWiU8H0mLCelCkaTAjq5zxVDAI7a2S44rYCeVoGAvYZyu+07pNFnAdkkCO89/6rKNrc7m7AgfEw3PnTYTy3SA42tmaFjvw0l2e1mbArXZiUHOLg0Yu3YP0vfo0+8HWAcuRqOItkUAddAbmUUZ3txuePi8sr4U6WhI/5cBBri9wZFzjXeAzMZTYB8t70JrsrLUZ9uLYTFz6dCvpkXZyeKKlVmxVCjwQT8lWSK+pfnUs34MRQcVHGkPNRFN8+eV2h4TRVS8lWPtTHdlaf/OB26w1qqpnY0ILN0K7C1q5xyjgkKzRJyXYa3cS+fxlrvNXhLfY/Cm85flJeC/WnS9IxLBSoHB79OA0rTdrNcb17H9c/8W4Ltf7e3l9/AHpTkL5rAUAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=8b5ddab621534456bc2d3eb3127b55d4"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="HBL Send outbound update">e03bcb533b305b1059071164c3e45a1a</action_type>
+        <action_type_parent display_value="HBL Send outbound update">b32d160099ad46bfa54b794d9395b3e5</action_type_parent>
+        <attributes>timeFromCreateToActivate=21000</attributes>
+        <comment/>
+        <compiled_snapshot>e03bcb533b305b1059071164c3e45a1a</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>2b9f5988-1071-4a79-865a-d123a137b7a8</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:20</sys_created_on>
+        <sys_id>9d5e7620eee2466487a93dc5fde89f28</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:26:20</sys_updated_on>
+        <ui_id>9d5e7620-eee2-4664-87a9-3dc5fde89f28</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1STWvcMBD9K0VnY+z1Om33FhICgbaBps0lBDOWx7sCWVb1sYlr9r93tJbdLaElhxxy6FGjNzPvvXn3I1PQIdswobhoULnKDrYSDUvYHqQPP+P4XTfgsKnylHtjCJROoMOBYI2wWsJw9zK0BkP7HBq2GRnfCdkQgm3uHxJGSzcMPhQ1r8uiqIusrPOs/Ji9z/OzNS9wXcIqoxESapQEvY6M3y2M/yrFDTp8WGeE2sb3pzjmdi72pgm08oThk0PVIPFpQVpMWAeKNPVmYBtnPBUMQnOj5LAgdkI5GsYC9smKn7RunQVciySQ4/S3PKvo2lRuL8EB8fDceROhfNcLjnaypsEWvHQXp7UJcKOd6NXU4qCWc3cvfae+TH6wZcB8JKp4SyRQB52BeZTR3u76x68zyyuhjpbET9lzkMsLHBlXexf4jAwldsHyDrQmOytt+r04NhOXLt1KeqSt7B9pqRVblQIPxFOyFdIrql8ey3dgRFDxmcZQM9EU3/643SFhdNULCdb+Vke2Vj984DZpjaqqyZjQwo3Q7pxW7jEKOCRL9EkJdtqdRH71PNerF4S3WP8rvOXZSXjPl53PSMSwUqBwe/TgNK3XSzXGdfU/rm8xrvP1Xi+vD78AiPtx+KwFAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=9d5e7620eee2466487a93dc5fde89f28"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Wait For Message">605d0ab8931012105cd18166448918db</action_type>
+        <action_type_parent display_value="">605d0ab8931012105cd18166448918db</action_type_parent>
+        <attributes>timeFromCreateToActivate=21000</attributes>
+        <comment/>
+        <compiled_snapshot>605d0ab8931012105cd18166448918db</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>2b9f5988-1071-4a79-865a-d123a137b7a8</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:20</sys_created_on>
+        <sys_id>d697423be4124910a1fefe2236680bea</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:26:20</sys_updated_on>
+        <ui_id>d697423b-e412-4910-a1fe-fe2236680bea</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2VXWvbMBSG/0rQ1QZxJn/EsXM3mgUG6wpr2ptSzLElJQJZdm25bVb633dku/lo2lDYupsNchGdc3T0nld6kqsHoiHnZEpyXtew5GRIbkE1NrJKVaL5La8wxmRdKlhfvpAqocIOBr9PH0i2kopVXJPp1fWQSIa1YTRmFNIo9l3qei4dZ8yN3DAMgih2I2ZPVJByhaWnGw0Hosy6tIHaVFIvE9EolTRGRH3mW9/gvE0PPswxP7hYzJ3oI1YUFbPq3CHh94ZrxlGWAFXzIclBMzBFtSZTUzUYqDiwM63Wm4qV1AY7E1t7X8ufqMIbj22h4DhoxrvkZpn0VnVhMQMDqKrJTFP1pdmqkBmvO4sYF9Aoc7Ib6wrOSiML3W0xkKqn3YVqcv2984dsGjzdDEaaGkXw0g5qpfdziPNVcffjSeVc6taTPqmKDNRmBQZtTBtj9TyQRi5e9b7LHXefK56jkCSHsrT7y6q4le3hOEs+WipcjIQq7lB0LZd6BJkdfIT3AqM5xmdt+BIqaV04xTbtu2vkhZY3Df9qH1lKXQZxxB0IeegEYSicmHoTJwVv4gVR5gnByeOQ1Ov6REFdb/3Di0tuGjt952bvW9JZb7dklSzNZxR1y3uLHocbbLi2ohIjc140Zoce95Aa+8LeAAwcBYb7O8B8aU8fbE9/TVWPT1oUioN+Rs0CdX2a28G2sHjHYekjb6EloP8iLFun9xnZ8/qvoCFSSCdsEjqMej6i4QcOpG7s+OM4jcdeLDw3fhc0XmAinlCHuvgZUDql7pTSQ0rcwanU6OcbSPHoUVJgh5TFc0QO2GjdTlhTQfuU9hGZbcM9IP5/QH4LkAO79znZMfy9KFnhvhms6+0v8x43IXIheOQ6SAk4AWMZ/rkEY2ec+qFIqSd88Se5uf4F5HthVosJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d697423be4124910a1fefe2236680bea"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="HBL Send outbound update">e03bcb533b305b1059071164c3e45a1a</action_type>
+        <action_type_parent display_value="HBL Send outbound update">b32d160099ad46bfa54b794d9395b3e5</action_type_parent>
+        <attributes>timeFromCreateToActivate=21000</attributes>
+        <comment/>
+        <compiled_snapshot>e03bcb533b305b1059071164c3e45a1a</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>5d2fdfaf-19d0-46be-87cc-bf1b8c69e0ed</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:20</sys_created_on>
+        <sys_id>e09f90406c9a42dc8210db4215a04aad</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:26:21</sys_updated_on>
+        <ui_id>e09f9040-6c9a-42dc-8210-db4215a04aad</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1SwWrcMBD9laKzMXa8TlvfQkIg0DbQtLmEYMbSeFcgy6okb+Ka/feO1rK7JbTk0EMPPWr0Zua9N+9hYho6ZBWTmkuB2tdudLUULGF7UEP4maavRoBHUecpH6wlUDqDDgeCCemMgvH+dWgDlvZ5tKyaGN9JJQjBqofHhNHSisG7ouFNWRRNkZVNnpXvs7d5fr7hBW5KOMtohIIGFUFvIuM3K+PfSvGjCR/OW6m38f0hjrlbir0VgVaeMHz2qAUSnxaUw4R1oElTb0dWeTtQwSKIW63GFbGT2tMwFrDPTn6ndZss4FokgRznv/VZR9fmcnsFHojHwP1gI5TvesnRzdYIbGFQ/vK0NgNujZe9nls8NGrp7tXQ6U+zH2wdsByJKoMjEmiCzsA8ymjvdv3T54XltdRHS+Kn6jmo9QWejGsGH/hMDBV2wfIOjCE7a2P7vTw2E5cu3Sp6pK3qn2ipk1udAg/EU7IV0muqXx3L92BlUPGRxlAz0ZRffrndIWF01UsFzv1UR7bW34bAbdYaVdWzMaGFW2n8Ba3cYxRwSNbokxLsjD+JfPEy18Urwlts/hTe8vwkvBfrzhckYlgpULg9enCa1pu1GuN69j+u/2Jcl+v9vbw+/gBolU9OrAUAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=e09f90406c9a42dc8210db4215a04aad"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=ebb1ec91a3f54cceb9ce4273fdefd34d"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=ebb1ec91a3f54cceb9ce4273fdefd34d^sys_idNOT IN2b9f598810714a79865ad123a137b7a8,5d2fdfaf19d046be87ccbf1b8c69e0ed,fdf040fe092940468b7bc7ed21b5e37a"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">4a3b4f533b305b1059071164c3e45a88</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:20</sys_created_on>
+        <sys_id>2b9f598810714a79865ad123a137b7a8</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:40</sys_updated_on>
+        <ui_id>2b9f5988-1071-4a79-865a-d123a137b7a8</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8lYJn29DD8usWOAgQIG2AJsilDYTlQzYRmlRJyo4q+N+7lGQ7aFwkba69iUPucmY1IzXEVL6svLs3F87JlSaLb48DInXA8LkhGjaCLAgzmksvjSYDsgVVBaxpZjTjHOhkmMRZOhyPs8mQsoQPU0HTOJnSLOPjkXna779XUZTyApQT2IBLVyqoHz7ah62l4lb0pEuwyNULSxbNb1uS4zVzyIosjjKWJpM0iaJkNo7pJKVxwlMQ4wk2VECFwqPLF2rPDMDXZYCct1Kv+vVNX3p3AI3lgUoSDYh49kJzgSRa5gOyAc3BG1uThbcVAlYAv9WqPp5YS+2xGwlnn538KUKnKAonC4G6mOh2j8u8H2oHF5fgAalUzFe2P8rWRjLhuolwUUCl/PIl1h24LVuVbYkHqg7VRlUb/aUbBjk2OLxDRCqHJEQZlAbuvZDibm12Xw8sr6Rup9JvKsNAHVfgcXa08oFPQ4QSG2yUb6AscaJ5ac1WtsXIZTNaKVyMCmV2eGlw7ghYID7CwcLoCvHLFn4AK4OKz9gGi9ELLnfMyvKgrTPTfkBc7ZYKnDtpxOHmP6rAsFPca8u78YSSttEFXrwVvYz9oCGB1Y1ZSXatnQeUfVe762DBhM6LbD6bxdE0HsN0PptkwOMkhTid0inMSG/VIoIinrP4vFUhPWPLvAVO4XwdM/J2RN5x76uIfOqc/2dGf5OW+I209Mi74pJl/9Py4bQEmhScZHn7T8B24YP1j3Hph34lheJnLXQuT4/B0x2r49tg0mHZfcCuD7+qsFGj5ULqTtDO2Kcg+4TtfwEac6ky9AYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">ce3b4f533b305b1059071164c3e45a8e</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>5</order>
+        <outputs_assigned/>
+        <parent_ui_id>2b9f5988-1071-4a79-865a-d123a137b7a8</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:20</sys_created_on>
+        <sys_id>5d2fdfaf19d046be87ccbf1b8c69e0ed</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:41</sys_updated_on>
+        <ui_id>5d2fdfaf-19d0-46be-87cc-bf1b8c69e0ed</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8lYJn29DDkh+3IEEAA2kDNEEubSBQ5NImQpMqSSVRBf97l5JsB42LpM21N3O4u5pZzVgtMbWvau9uzZlzcq3J8tv9iEgdMPzdEk23QJaEGc2ll0aTEXmkqg5Y2y54BrM8icYAkIyneT4dz2d0MU45ywSH+UIk84l52O2+11GUckGVAxzApasUbe4+OodtpOIWBtIVtcjVgyXL9rcryfExC5qJLI4yliZ5mkRRMp/GZZ6WccJTCtMcBypagsLS8xdqTyzAN1WAnLdSr4fz1dB6sweN5YFKEo0IPHvQHJBEx3xEtlRz6o1tyNLbGgELlF9r1RwqNlJ7nEZC7bOTPyFMiqJQKQB1MehvD8diWGoPiwvqKVKpma/tUMo2RjJw/UY4CForf/4S6wuuq05l1+JpqfbdRtVb/aVfBjkM2L9DRGqHJKAKSgP3QYi42Zinr3uWl1J3WxkulWFUHU7U4+7K2gc+LQEFWxxUbGlV4UaLyppH2TUjl+1krfAwEco84UODcyeUBeITXCydXCJ+0cF31Mqg4jOOwWb0giscs7Laa+vNtBsR17hzRZ07asTlFj/qwLBXPGgr+vWElm7QGT74EQYZu1FLAqsrs5ZspZ2nKPumcatgwYwnAt0r4gWPpnkJ8xljpYjLOcsXEKFBBquKKNSw+LRVaXrClkUHHMP5Ombk7Yi847mvIvKpd/6fGf1NWuI30jIg74pLlv1Py4fTEmiW1ElWdN8EHBf+sP4xLsPSLyUoftJCp/J0Hzzdszq8DSYdtt0GbLX/VIWLBi0XUneEnox9CLKP2O4XtfdVA/QGAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">9e3b4f533b305b1059071164c3e45a92</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>8</order>
+        <outputs_assigned/>
+        <parent_ui_id>5d2fdfaf-19d0-46be-87cc-bf1b8c69e0ed</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:20</sys_created_on>
+        <sys_id>fdf040fe092940468b7bc7ed21b5e37a</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:41</sys_updated_on>
+        <ui_id>fdf040fe-0929-4046-8b7b-c7ed21b5e37a</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8lYJn26Beduxb4CBAgLQBmiCXNhBWfNhEaFElKSeq4H/vUpLtoHGRtLn2Jg65y5nVjNQSU/uq9u7OnDunViVZfHsYEVUGDJ9bUsJGkAVhpuTKK1OSEdmCrgPWtoLO5ZymdDxlcxinMWfjsziiY16kcZQBTQH4xDzudt9rShMuQTuBDbhylYbm/qN92FppbsVAugKLXL2wZNH+tqU4XjOHTGYRzVgST5OY0vgsjYppUkQxT0CkU2yooRAajy5fqD0xAN9UAXLeqnI1rK+H0ts9aCwPVGI6IuLZi5ILJNExH5ENlBy8sQ1ZeFsjYAXwm1I3hxNrVXrsRsLZZ6d+itCJ0nBSCtTFRL97WObDUHtYXoAHpFIzX9vhKFsbxYTrJ8KFhFr75UusP3BTdSq7Eg+F3lcbXW/KL/0wyKHB/h0iUjskIaqgNHAfhMjbtXn6umd5qcpuKsOmNgz0YQUeZ1fUPvBpidBig43yDVQVTjSvrNmqrhi5bCYrjYuJ1OYJLw3OnQALxCc4WJhcIn7RwfdgVVDxGdtgMXrB5Y5ZVe219WbajYhr3FKDc0eNONz8Rx0Y9ooHbXk/nlDSNTrHi7dikLEbtSSwujYrxa5K5wFl3zbuKlhQcokul2j3eJ7SdHpWzAo2EzyOikwkMyCDVSUFGc1ZdNqqkJywZd4Bx3C+jhl5OyLvuPdVRD71zv8zo79JS/RGWgbkXXHJsv9p+XBaAs0CnGJ590/AduGD9Y9xGYZ+qYTmJy10Kk8PwdM9q8PbYMph2V3Arva/qrDRoOVC6o7Qk7GPQfYR2/0COMBi/PQGAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=ebb1ec91a3f54cceb9ce4273fdefd34d"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=ebb1ec91a3f54cceb9ce4273fdefd34d"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_ebb1ec91a3f54cceb9ce4273fdefd34d"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_ebb1ec91a3f54cceb9ce4273fdefd34d</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:40</sys_created_on>
+        <sys_id>8a3b4f533b305b1059071164c3e45a25</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:40</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_ebb1ec91a3f54cceb9ce4273fdefd34d</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:39</sys_created_on>
+        <sys_id>b13b4f533b305b1059071164c3e45a02</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:39</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_ebb1ec91a3f54cceb9ce4273fdefd34d</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:39</sys_created_on>
+        <sys_id>b93b4f533b305b1059071164c3e45a19</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:39</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_ebb1ec91a3f54cceb9ce4273fdefd34d"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_ebb1ec91a3f54cceb9ce4273fdefd34d"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <annotation/>
+        <attributes/>
+        <authored_on_release_version>-1</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>TC-09 / STRY0010273. When an HBL incident changes state or priority, send the update; retry 1/2/4 min.</description>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>hbl_sdk__outbound_sync_with_retry</internal_name>
+        <label_cache>[{"name":"Updated_1.current.sys_id","label":"Trigger - Record Updated➛incident Record➛Sys Id","type":"string","base_type":"string","usedInstances":{"8b5ddab6-2153-4456-bc2d-3eb3127b55d4":["incident_sys_id"],"9d5e7620-eee2-4664-87a9-3dc5fde89f28":["incident_sys_id"],"e09f9040-6c9a-42dc-8210-db4215a04aad":["incident_sys_id"],"523dad76-d588-465f-bea0-5668746bb336":["incident_sys_id"]},"attributes":{}},{"name":"8b5ddab6-2153-4456-bc2d-3eb3127b55d4.ok","label":"8b5ddab6-2153-4456-bc2d-3eb3127b55d4➛ok","type":"boolean","base_type":"boolean","usedInstances":{"2b9f5988-1071-4a79-865a-d123a137b7a8":["condition"]},"attributes":{}},{"name":"9d5e7620-eee2-4664-87a9-3dc5fde89f28.ok","label":"9d5e7620-eee2-4664-87a9-3dc5fde89f28➛ok","type":"boolean","base_type":"boolean","usedInstances":{"5d2fdfaf-19d0-46be-87cc-bf1b8c69e0ed":["condition"]},"attributes":{}},{"name":"e09f9040-6c9a-42dc-8210-db4215a04aad.ok","label":"e09f9040-6c9a-42dc-8210-db4215a04aad➛ok","type":"boolean","base_type":"boolean","usedInstances":{"fdf040fe-0929-4046-8b7b-c7ed21b5e37a":["condition"]},"attributes":{}}]</label_cache>
+        <master>true</master>
+        <name>HBL SDK - Outbound sync with retry</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="HBL SDK - Outbound sync with retry">ebb1ec91a3f54cceb9ce4273fdefd34d</parent_flow>
+        <remote_trigger_id/>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:42</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>263b4f533b305b1059071164c3e45af7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:42</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=263b4f533b305b1059071164c3e45af7"/>
+    <sys_variable_value action="delete_multiple" query="document_key=263b4f533b305b1059071164c3e45af7"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=263b4f533b305b1059071164c3e45af7"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=263b4f533b305b1059071164c3e45af7^sys_idNOT IN6a3b4f533b305b1059071164c3e45af9"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>263b4f533b305b1059071164c3e45af7</id>
+        <name>HBL SDK - Outbound sync with retry</name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:42</sys_created_on>
+        <sys_id>6a3b4f533b305b1059071164c3e45af9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:42</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=6a3b4f533b305b1059071164c3e45af9"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=263b4f533b305b1059071164c3e45af7^sys_idNOT IN2a3b8f533b305b1059071164c3e45a32,663b4f533b305b1059071164c3e45afc,6e3b8f533b305b1059071164c3e45a0d"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</model>
+        <model_id>263b4f533b305b1059071164c3e45af7</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_263b4f533b305b1059071164c3e45af7</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:42</sys_created_on>
+        <sys_id>2a3b8f533b305b1059071164c3e45a32</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:42</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=2a3b8f533b305b1059071164c3e45a32"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</model>
+        <model_id>263b4f533b305b1059071164c3e45af7</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_263b4f533b305b1059071164c3e45af7</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:42</sys_created_on>
+        <sys_id>663b4f533b305b1059071164c3e45afc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:42</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=663b4f533b305b1059071164c3e45afc"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</model>
+        <model_id>263b4f533b305b1059071164c3e45af7</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_263b4f533b305b1059071164c3e45af7</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:42</sys_created_on>
+        <sys_id>6e3b8f533b305b1059071164c3e45a0d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:42</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=6e3b8f533b305b1059071164c3e45a0d"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=263b4f533b305b1059071164c3e45af7"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=263b4f533b305b1059071164c3e45af7"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=263b4f533b305b1059071164c3e45af7^sys_idNOT IN3e3b8f533b305b1059071164c3e45a87"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</flow>
+        <generation_source/>
+        <name>Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:43</sys_created_on>
+        <sys_id>3e3b8f533b305b1059071164c3e45a87</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:43</sys_updated_on>
+        <trigger_definition display_value="Updated">bb695e60c31322002841b63b12d3aea5</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/+1YbW/bNhD+K4I+bYAHtF/zLWuT1kCaDLHXYShagSZPNlGa9MiTHS3If99RoixFklu1lpcNzSebx5d77u55+KIP9zFauVyCnWqHTHOY5W4q4rM4nsSKLUDR3zlbKKC21AhWMzXPN0Bm9OZEs7XvE7ABLUBjOZWvjORwJR21P3ycxGumBUNj8/gMbQaTOLVmPYf1RjGktVKmHBmNFWDjs5cvXkziYt3ghBbcMpX5ttRcFm7IpXQ0PX/f7eErqYQFXfreMEtroV/5vhNTyw32hBZQESa4Qx+k2ANuhBUsFpi40SpvDLlz8m8o5mcOkkaiwoh0tjK7W0iBEHO4lLpwFzqV4UztWwypWosMwVEsDw/7HFxKUKFojlu5wXOOclsl9mEypMq3mY7+WIGOfndgo6J0nZIvFaU4UWXf8JJXgX6t5kWRG9BCcWymkx0hSyh/tvJeEaJLhGEE6A33Sw6xJwX/VWrETGx9mX0evd7iU3FlBs5J438RpV52GVOy4itsuY/TWsU0nZWIKP6r4NDnLfJeU2PLik3rgRUKP2G6ZstAgnQGCjg2apLSzEbrnaRpBLqOfA9DG50MgXJt9C+nRbIwuGq6rzz/SvZHSSC+HYLjjsTzfWpui8ntObJ9HFtLv8H6LRru0vCwc2wR80fWcKrMjkh0vGyZzjsk9WtLTbzMI25o+TscURYkAVhak2lxyO/jEWOpkfHPX3Zbj4h+EpCyTOHPTy0/j422s6bymnG09dfsG6jCmki9bp81V6fqRkcXIeiouIW64+VXYG0RkrZDnllKABZHQ5XoCCufo0nRW7re6ZRsQKgu2E+qAzrU93yrtVDhb8mgMg9UQG9ZD/p+FkSZuVdGC4nljamtgarLneStEUrDGwAqQnBDnKWJ0l8CxXR2fTO/ePfb/M9PFAbC+/OrV2/Pr99czD7d3G6sNFZiXhu7RDp2uQEEbKaxJzDsyejJGBfe999LuB3T6BI0CRMiaSDeb3JrI0C9bvAhsIxOmk2GLn5osIVUt3/cn/K1PNrzp+8eRZd9f4fyb9ERd22jITFp78NGplFIAO1lizzCFRAKRac5rVXgGPP40MaXqQ3mtYmoI7L/Cpxx3jfFx4LuI6csaWtPKI3f/Jni8Pum5fz5fKnTNy9HHS/OTMu/Mkj4iulleYOq2HpJGgXGV1E5JCqHjKpW3voIwcdcHrZg805A3hhlG+EFMJ4vpnYsd52Nh1TuBR/ui2QgauuSzE8m7epkcWhp5DJvqDoUpCXrYB2o65qYh/39X4Q8XLcf/wFjJ8yddBgAAA==</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=263b4f533b305b1059071164c3e45af7^sys_idNOT IN3e3b8f533b305b1059071164c3e45a81,7e3b8f533b305b1059071164c3e45a82,b23b8f533b305b1059071164c3e45a7d,ba3b8f533b305b1059071164c3e45a7f,be3b8f533b305b1059071164c3e45a83,fa3b8f533b305b1059071164c3e45a80,fe3b8f533b305b1059071164c3e45a84"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Wait For Message">605d0ab8931012105cd18166448918db</action_type>
+        <action_type_parent display_value="Wait For Message">f08c0678931012105cd1816644891821</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>605d0ab8931012105cd18166448918db</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id>5d2fdfaf-19d0-46be-87cc-bf1b8c69e0ed</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:43</sys_created_on>
+        <sys_id>3e3b8f533b305b1059071164c3e45a81</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:43</sys_updated_on>
+        <ui_id>51fb19ea-0c13-436f-8e53-0d3be7d7fd20</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2VXWvbMBSG/0rQ1QZxJn/EsXM3mgUG6wpb2ptSzLElJQJZdm25bVb633dku/lo2qywdTcb5CI65+joPa/0JJf3REPOyZTkvK5hycmQ3IBqbGSVqkTzG15hjMm6VLC+eCZVQoUdDH6f3pNsJRWruCbTy6shkQxrw2jMKKRR7LvU9Vw6zpgbuWEYBFHsRsyeqCDlCktPNxoORJl1aQO1qaReJqJRKmmMiPrMl77B9zY9eDfH/OB8MXei91hRVMyqc4eE3xmuGUdZAlTNhyQHzcAU1ZpMTdVgoOLAzrRabypWUhvsTGztXS1/oApvPLaFguOgGe+Sm2XSW9WFxQwMoKomM03Vl2arQma87ixiXECjzMlurCs4K40sdLfFQKoedxeqyfXXzh+yafB4MxhpahTBSzuold7PIb6vittvjyrnUree9ElVZKA2KzBoY9oYq+eeNHLxovdd7rj7XPEchSQ5lKXdX1bFjWwPx1ny0VLhYiRUcYuia7nUI8js4CO8FxjNMT5rwxdQSevCKbZp310jz7W8bvhn+8hS6jKII+5AyEMnCEPhxNSbOCl4Ey+IMk8ITh6GpF7XJwrqeusfXlxy3djpOzd735LOerslq2RpPqKoG95b9DDcYMO1FZUYmfOiMTv0uIfU2Bf2CmDgKDDc3wHmU3v6YHv6S6p6fNKiUBz0E2oWqOvD3A62hcU7DksfeQ0tAf0XYdk6vc/Intd/BQ2RQjphk9Bh1PMRDT9wIHVjxx/HaTz2YuG58Zug8QwT8YQ61MXPgNIp9aaUHlLiDU6lbv38NSoePYoK7KCyeMrIARyt3QlrKmjf0j4js224J8T/T8hvEXJg9z4oO4a/FSYr3DeDdb39ad4DJ0QwBI9cBzEBJ2Asw3+XYOyMUz8UKfWEL/4kOFc/AemkATqMCQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=3e3b8f533b305b1059071164c3e45a81"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="HBL Send outbound update">e03bcb533b305b1059071164c3e45a1a</action_type>
+        <action_type_parent display_value="HBL Send outbound update">b32d160099ad46bfa54b794d9395b3e5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>e03bcb533b305b1059071164c3e45a1a</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>5d2fdfaf-19d0-46be-87cc-bf1b8c69e0ed</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:43</sys_created_on>
+        <sys_id>7e3b8f533b305b1059071164c3e45a82</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:43</sys_updated_on>
+        <ui_id>e09f9040-6c9a-42dc-8210-db4215a04aad</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1SwWrcMBD9laKzMXa8TlvfQkIg0DbQtLmEYMbSeFcgy6okb+Ka/feO1rK7JbTk0EMPPWr0Zua9N+9hYho6ZBWTmkuB2tdudLUULGF7UEP4maavRoBHUecpH6wlUDqDDgeCCemMgvH+dWgDlvZ5tKyaGN9JJQjBqofHhNHSisG7ouFNWRRNkZVNnpXvs7d5fr7hBW5KOMtohIIGFUFvIuM3K+PfSvGjCR/OW6m38f0hjrlbir0VgVaeMHz2qAUSnxaUw4R1oElTb0dWeTtQwSKIW63GFbGT2tMwFrDPTn6ndZss4FokgRznv/VZR9fmcnsFHojHwP1gI5TvesnRzdYIbGFQ/vK0NgNujZe9nls8NGrp7tXQ6U+zH2wdsByJKoMjEmiCzsA8ymjvdv3T54XltdRHS+Kn6jmo9QWejGsGH/hMDBV2wfIOjCE7a2P7vTw2E5cu3Sp6pK3qn2ipk1udAg/EU7IV0muqXx3L92BlUPGRxlAz0ZRffrndIWF01UsFzv1UR7bW34bAbdYaVdWzMaGFW2n8Ba3cYxRwSNbokxLsjD+JfPEy18Urwlts/hTe8vwkvBfrzhckYlgpULg9enCa1pu1GuN69j+u/2Jcl+v9vbw+/gBolU9OrAUAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=7e3b8f533b305b1059071164c3e45a82"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="HBL Send outbound update">e03bcb533b305b1059071164c3e45a1a</action_type>
+        <action_type_parent display_value="HBL Send outbound update">b32d160099ad46bfa54b794d9395b3e5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>e03bcb533b305b1059071164c3e45a1a</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:43</sys_created_on>
+        <sys_id>b23b8f533b305b1059071164c3e45a7d</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:43</sys_updated_on>
+        <ui_id>8b5ddab6-2153-4456-bc2d-3eb3127b55d4</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1STWvcMBD9K0VnY+x4nba+hYRAoG2gaXMJwYzl8a5AllV9bOKa/e8drWV3S2jJoYceetTozcx7b97DxBT0yComFBctKlfb0daiZQnbg/ThZ5q+6hYctnWecm8MgdIZdDgQrBVWSxjvX4fWYGifQ8OqifGdkC0hWPXwmDBaWjF4VzS8KYuiKbKyybPyffY2z883vMBNCWcZjZDQoCToTWT8ZmX8Wylu1OHDOiPUNr4/xDF3S3EwbaCVJwyfHaoWiU8H0mLCelCkaTAjq5zxVDAI7a2S44rYCeVoGAvYZyu+07pNFnAdkkCO89/6rKNrc7m7AgfEw3PnTYTy3SA42tmaFjvw0l2e1mbArXZiUHOLg0Yu3YP0vfo0+8HWAcuRqOItkUAddAbmUUZ3txuePi8sr4U6WhI/5cBBri9wZFzjXeAzMZTYB8t70JrsrLUZ9uLYTFz6dCvpkXZyeKKlVmxVCjwQT8lWSK+pfnUs34MRQcVHGkPNRFN8+eV2h4TRVS8lWPtTHdlaf/OB26w1qqpnY0ILN0K7C1q5xyjgkKzRJyXYa3cS+fxlrvNXhLfY/Cm85flJeC/WnS9IxLBSoHB79OA0rTdrNcb17H9c/8W4Ltf7e3l9/AHpTkL5rAUAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=b23b8f533b305b1059071164c3e45a7d"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Wait For Message">605d0ab8931012105cd18166448918db</action_type>
+        <action_type_parent display_value="Wait For Message">f08c0678931012105cd1816644891821</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>605d0ab8931012105cd18166448918db</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>2b9f5988-1071-4a79-865a-d123a137b7a8</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:43</sys_created_on>
+        <sys_id>ba3b8f533b305b1059071164c3e45a7f</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:43</sys_updated_on>
+        <ui_id>d697423b-e412-4910-a1fe-fe2236680bea</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2VXWvbMBSG/0rQ1QZxJn/EsXM3mgUG6wpr2ptSzLElJQJZdm25bVb633dku/lo2lDYupsNchGdc3T0nld6kqsHoiHnZEpyXtew5GRIbkE1NrJKVaL5La8wxmRdKlhfvpAqocIOBr9PH0i2kopVXJPp1fWQSIa1YTRmFNIo9l3qei4dZ8yN3DAMgih2I2ZPVJByhaWnGw0Hosy6tIHaVFIvE9EolTRGRH3mW9/gvE0PPswxP7hYzJ3oI1YUFbPq3CHh94ZrxlGWAFXzIclBMzBFtSZTUzUYqDiwM63Wm4qV1AY7E1t7X8ufqMIbj22h4DhoxrvkZpn0VnVhMQMDqKrJTFP1pdmqkBmvO4sYF9Aoc7Ib6wrOSiML3W0xkKqn3YVqcv2984dsGjzdDEaaGkXw0g5qpfdziPNVcffjSeVc6taTPqmKDNRmBQZtTBtj9TyQRi5e9b7LHXefK56jkCSHsrT7y6q4le3hOEs+WipcjIQq7lB0LZd6BJkdfIT3AqM5xmdt+BIqaV04xTbtu2vkhZY3Df9qH1lKXQZxxB0IeegEYSicmHoTJwVv4gVR5gnByeOQ1Ov6REFdb/3Di0tuGjt952bvW9JZb7dklSzNZxR1y3uLHocbbLi2ohIjc140Zoce95Aa+8LeAAwcBYb7O8B8aU8fbE9/TVWPT1oUioN+Rs0CdX2a28G2sHjHYekjb6EloP8iLFun9xnZ8/qvoCFSSCdsEjqMej6i4QcOpG7s+OM4jcdeLDw3fhc0XmAinlCHuvgZUDql7pTSQ0rcwanU6OcbSPHoUVJgh5TFc0QO2GjdTlhTQfuU9hGZbcM9IP5/QH4LkAO79znZMfy9KFnhvhms6+0v8x43IXIheOQ6SAk4AWMZ/rkEY2ec+qFIqSd88Se5uf4F5HthVosJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ba3b8f533b305b1059071164c3e45a7f"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Wait For Message">605d0ab8931012105cd18166448918db</action_type>
+        <action_type_parent display_value="Wait For Message">f08c0678931012105cd1816644891821</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>605d0ab8931012105cd18166448918db</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</flow>
+        <generation_source/>
+        <order>9</order>
+        <parent_ui_id>fdf040fe-0929-4046-8b7b-c7ed21b5e37a</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:43</sys_created_on>
+        <sys_id>be3b8f533b305b1059071164c3e45a83</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:43</sys_updated_on>
+        <ui_id>315eb64d-aafa-4cd4-88c3-972c01d01bf9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2VXWvbMBSG/0rQ1QZxJn/EsXM3mgUG6wpb2ptSzLElJQJZdm25bVb633dku/lo2qywdTcb5CI65+joPa/0JJf3REPOyZTkvK5hycmQ3IBqbGSVqkTzG15hjMm6VLC+eCZVQoUdDH6f3pNsJRWruCbTy6shkQxrw2jMKKRR7LvU9Vw6zpgbuWEYBFHsRsyeqCDlCktPNxoORJl1aQO1qaReJqJRKmmMiPrMl77B9zY9eDfH/OB8MXei91hRVMyqc4eE3xmuGUdZAlTNhyQHzcAU1ZpMTdVgoOLAzrRabypWUhvsTGztXS1/oApvPLaFguOgGe+Sm2XSW9WFxQwMoKomM03Vl2arQma87ixiXECjzMlurCs4K40sdLfFQKoedxeqyfXXzh+yafB4MxhpahTBSzuold7PIb6vittvjyrnUree9ElVZKA2KzBoY9oYq+eeNHLxovdd7rj7XPEchSQ5lKXdX1bFjWwPx1ny0VLhYiRUcYuia7nUI8js4CO8FxjNMT5rwxdQSevCKbZp310jz7W8bvhn+8hS6jKII+5AyEMnCEPhxNSbOCl4Ey+IMk8ITh6GpF7XJwrqeusfXlxy3djpOzd735LOerslq2RpPqKoG95b9DDcYMO1FZUYmfOiMTv0uIfU2Bf2CmDgKDDc3wHmU3v6YHv6S6p6fNKiUBz0E2oWqOvD3A62hcU7DksfeQ0tAf0XYdk6vc/Intd/BQ2RQjphk9Bh1PMRDT9wIHVjxx/HaTz2YuG58Zug8QwT8YQ61MXPgNIpDaaUHlISDE6lbv38NSoePYoK7KCyeMrIARyt3QlrKmjf0j4js224J8T/T8hvEXJg9z4oO4a/FSYr3DeDdb39ad4DJ0QwBI9cBzEBJ2Asw3+XYOyMUz8UKfWEL/4kOFc/Aa/kwqWMCQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=be3b8f533b305b1059071164c3e45a83"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="HBL Send outbound update">e03bcb533b305b1059071164c3e45a1a</action_type>
+        <action_type_parent display_value="HBL Send outbound update">b32d160099ad46bfa54b794d9395b3e5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>e03bcb533b305b1059071164c3e45a1a</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>2b9f5988-1071-4a79-865a-d123a137b7a8</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:43</sys_created_on>
+        <sys_id>fa3b8f533b305b1059071164c3e45a80</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:43</sys_updated_on>
+        <ui_id>9d5e7620-eee2-4664-87a9-3dc5fde89f28</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1STWvcMBD9K0VnY+z1Om33FhICgbaBps0lBDOWx7sCWVb1sYlr9r93tJbdLaElhxxy6FGjNzPvvXn3I1PQIdswobhoULnKDrYSDUvYHqQPP+P4XTfgsKnylHtjCJROoMOBYI2wWsJw9zK0BkP7HBq2GRnfCdkQgm3uHxJGSzcMPhQ1r8uiqIusrPOs/Ji9z/OzNS9wXcIqoxESapQEvY6M3y2M/yrFDTp8WGeE2sb3pzjmdi72pgm08oThk0PVIPFpQVpMWAeKNPVmYBtnPBUMQnOj5LAgdkI5GsYC9smKn7RunQVciySQ4/S3PKvo2lRuL8EB8fDceROhfNcLjnaypsEWvHQXp7UJcKOd6NXU4qCWc3cvfae+TH6wZcB8JKp4SyRQB52BeZTR3u76x68zyyuhjpbET9lzkMsLHBlXexf4jAwldsHyDrQmOytt+r04NhOXLt1KeqSt7B9pqRVblQIPxFOyFdIrql8ey3dgRFDxmcZQM9EU3/643SFhdNULCdb+Vke2Vj984DZpjaqqyZjQwo3Q7pxW7jEKOCRL9EkJdtqdRH71PNerF4S3WP8rvOXZSXjPl53PSMSwUqBwe/TgNK3XSzXGdfU/rm8xrvP1Xi+vD78AiPtx+KwFAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=fa3b8f533b305b1059071164c3e45a80"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="HBL Send outbound update">e03bcb533b305b1059071164c3e45a1a</action_type>
+        <action_type_parent display_value="HBL Send outbound update">b32d160099ad46bfa54b794d9395b3e5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>e03bcb533b305b1059071164c3e45a1a</compiled_snapshot>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</flow>
+        <generation_source/>
+        <order>10</order>
+        <parent_ui_id>fdf040fe-0929-4046-8b7b-c7ed21b5e37a</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:43</sys_created_on>
+        <sys_id>fe3b8f533b305b1059071164c3e45a84</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:43</sys_updated_on>
+        <ui_id>523dad76-d588-465f-bea0-5668746bb336</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1STWvcMBD9K0VnY+zYTlvfQkIg0DbQtLmEYMbyeFcgy6o+NnGX/e8drWV3S2jJoYceetTozcx7b97DnikYkNVMKC46VK6xk21ExxK2A+nDz37/VXfgsGvylHtjCJTOoMOBYJ2wWsJ0/zq0BkP7HBpW7xnfCtkRgtUPjwmjpTWDd0XL26oo2iKr2jyr3mdv8/y85AWWFZxlNEJCi5KgN5Hxm5Xxb6W4SYcP64xQm/j+EMfcLcXRdIFWnjB8dqg6JD49SIsJG0CRptFMrHbGU8EgdLdKTitiK5SjYSxgn634TuvKLOB6JIEc57/12UTX5nJ/BQ6Ih+fOmwjl21FwtLM1Hfbgpbs8rc2AW+3EqOYWB61cukfpB/Vp9oOtA5YjUcVbIoE66AzMo4z+bjs+fV5YXgt1tCR+ypGDXF/gyLjWu8Bnz1DiECwfQGuys9Fm3IljM3EZ0o2kR9rL8YmWWrFRKfBAPCVbIb2m+tWxfA9GBBUfaQw1E03x5ZfbHRJGV72UYO1PdWRr880HbrPWqKqZjQkt3AjtLmjlDqOAQ7JGn5TgoN1J5MuXuS5fEd6i/FN4q/OT8F6sO1+QiGGlQOHm6MFpWm/Waozr2f+4/otxXa739/L6+ANKkRb6rAUAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=fe3b8f533b305b1059071164c3e45a84"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=263b4f533b305b1059071164c3e45af7"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=263b4f533b305b1059071164c3e45af7^sys_idNOT IN7a3b8f533b305b1059071164c3e45a7b,f23b8f533b305b1059071164c3e45a7a,fe3b8f533b305b1059071164c3e45a77"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">9e3b4f533b305b1059071164c3e45a92</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>8</order>
+        <outputs_assigned/>
+        <parent_ui_id>5d2fdfaf-19d0-46be-87cc-bf1b8c69e0ed</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:43</sys_created_on>
+        <sys_id>7a3b8f533b305b1059071164c3e45a7b</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:43</sys_updated_on>
+        <ui_id>fdf040fe-0929-4046-8b7b-c7ed21b5e37a</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8lYJn26Beduxb4CBAgLQBmiCXNhBWfNhEaFElKSeq4H/vUpLtoHGRtLn2Jg65y5nVjNQSU/uq9u7OnDunViVZfHsYEVUGDJ9bUsJGkAVhpuTKK1OSEdmCrgPWtoLO5ZymdDxlcxinMWfjsziiY16kcZQBTQH4xDzudt9rShMuQTuBDbhylYbm/qN92FppbsVAugKLXL2wZNH+tqU4XjOHTGYRzVgST5OY0vgsjYppUkQxT0CkU2yooRAajy5fqD0xAN9UAXLeqnI1rK+H0ts9aCwPVGI6IuLZi5ILJNExH5ENlBy8sQ1ZeFsjYAXwm1I3hxNrVXrsRsLZZ6d+itCJ0nBSCtTFRL97WObDUHtYXoAHpFIzX9vhKFsbxYTrJ8KFhFr75UusP3BTdSq7Eg+F3lcbXW/KL/0wyKHB/h0iUjskIaqgNHAfhMjbtXn6umd5qcpuKsOmNgz0YQUeZ1fUPvBpidBig43yDVQVTjSvrNmqrhi5bCYrjYuJ1OYJLw3OnQALxCc4WJhcIn7RwfdgVVDxGdtgMXrB5Y5ZVe219WbajYhr3FKDc0eNONz8Rx0Y9ooHbXk/nlDSNTrHi7dikLEbtSSwujYrxa5K5wFl3zbuKlhQcokul2j3eJ7SdHpWzAo2EzyOikwkMyCDVSUFGc1ZdNqqkJywZd4Bx3C+jhl5OyLvuPdVRD71zv8zo79JS/RGWgbkXXHJsv9p+XBaAs0CnGJ590/AduGD9Y9xGYZ+qYTmJy10Kk8PwdM9q8PbYMph2V3Arva/qrDRoOVC6o7Qk7GPQfYR2/0COMBi/PQGAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">ce3b4f533b305b1059071164c3e45a8e</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>5</order>
+        <outputs_assigned/>
+        <parent_ui_id>2b9f5988-1071-4a79-865a-d123a137b7a8</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:43</sys_created_on>
+        <sys_id>f23b8f533b305b1059071164c3e45a7a</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:43</sys_updated_on>
+        <ui_id>5d2fdfaf-19d0-46be-87cc-bf1b8c69e0ed</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8lYJn29DDkh+3IEEAA2kDNEEubSBQ5NImQpMqSSVRBf97l5JsB42LpM21N3O4u5pZzVgtMbWvau9uzZlzcq3J8tv9iEgdMPzdEk23QJaEGc2ll0aTEXmkqg5Y2y54BrM8icYAkIyneT4dz2d0MU45ywSH+UIk84l52O2+11GUckGVAxzApasUbe4+OodtpOIWBtIVtcjVgyXL9rcryfExC5qJLI4yliZ5mkRRMp/GZZ6WccJTCtMcBypagsLS8xdqTyzAN1WAnLdSr4fz1dB6sweN5YFKEo0IPHvQHJBEx3xEtlRz6o1tyNLbGgELlF9r1RwqNlJ7nEZC7bOTPyFMiqJQKQB1MehvD8diWGoPiwvqKVKpma/tUMo2RjJw/UY4CForf/4S6wuuq05l1+JpqfbdRtVb/aVfBjkM2L9DRGqHJKAKSgP3QYi42Zinr3uWl1J3WxkulWFUHU7U4+7K2gc+LQEFWxxUbGlV4UaLyppH2TUjl+1krfAwEco84UODcyeUBeITXCydXCJ+0cF31Mqg4jOOwWb0giscs7Laa+vNtBsR17hzRZ07asTlFj/qwLBXPGgr+vWElm7QGT74EQYZu1FLAqsrs5ZspZ2nKPumcatgwYwnAt0r4gWPpnkJ8xljpYjLOcsXEKFBBquKKNSw+LRVaXrClkUHHMP5Ombk7Yi847mvIvKpd/6fGf1NWuI30jIg74pLlv1Py4fTEmiW1ElWdN8EHBf+sP4xLsPSLyUoftJCp/J0Hzzdszq8DSYdtt0GbLX/VIWLBi0XUneEnox9CLKP2O4XtfdVA/QGAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">4a3b4f533b305b1059071164c3e45a88</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="HBL SDK - Outbound sync with retry">263b4f533b305b1059071164c3e45af7</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:43</sys_created_on>
+        <sys_id>fe3b8f533b305b1059071164c3e45a77</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:43</sys_updated_on>
+        <ui_id>2b9f5988-1071-4a79-865a-d123a137b7a8</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8lYJn29DD8usWOAgQIG2AJsilDYTlQzYRmlRJyo4q+N+7lGQ7aFwkba69iUPucmY1IzXEVL6svLs3F87JlSaLb48DInXA8LkhGjaCLAgzmksvjSYDsgVVBaxpZjTjHOhkmMRZOhyPs8mQsoQPU0HTOJnSLOPjkXna779XUZTyApQT2IBLVyqoHz7ah62l4lb0pEuwyNULSxbNb1uS4zVzyIosjjKWJpM0iaJkNo7pJKVxwlMQ4wk2VECFwqPLF2rPDMDXZYCct1Kv+vVNX3p3AI3lgUoSDYh49kJzgSRa5gOyAc3BG1uThbcVAlYAv9WqPp5YS+2xGwlnn538KUKnKAonC4G6mOh2j8u8H2oHF5fgAalUzFe2P8rWRjLhuolwUUCl/PIl1h24LVuVbYkHqg7VRlUb/aUbBjk2OLxDRCqHJEQZlAbuvZDibm12Xw8sr6Rup9JvKsNAHVfgcXa08oFPQ4QSG2yUb6AscaJ5ac1WtsXIZTNaKVyMCmV2eGlw7ghYID7CwcLoCvHLFn4AK4OKz9gGi9ELLnfMyvKgrTPTfkBc7ZYKnDtpxOHmP6rAsFPca8u78YSSttEFXrwVvYz9oCGB1Y1ZSXatnQeUfVe762DBhM6LbD6bxdE0HsN0PptkwOMkhTid0inMSG/VIoIinrP4vFUhPWPLvAVO4XwdM/J2RN5x76uIfOqc/2dGf5OW+I209Mi74pJl/9Py4bQEmhScZHn7T8B24YP1j3Hph34lheJnLXQuT4/B0x2r49tg0mHZfcCuD7+qsFGj5ULqTtDO2Kcg+4TtfwEac6ky9AYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=263b4f533b305b1059071164c3e45af7"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=263b4f533b305b1059071164c3e45af7"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_263b4f533b305b1059071164c3e45af7"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_263b4f533b305b1059071164c3e45af7</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:42</sys_created_on>
+        <sys_id>223b8f533b305b1059071164c3e45a16</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:42</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_263b4f533b305b1059071164c3e45af7</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:42</sys_created_on>
+        <sys_id>e23b8f533b305b1059071164c3e45a0a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:42</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_263b4f533b305b1059071164c3e45af7</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:42</sys_created_on>
+        <sys_id>e23b8f533b305b1059071164c3e45a3a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="HBL Integration" source="x_bett2_hbl_integ">f07bd94b3b30571059071164c3e45ab9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="HBL Integration">f07bd94b3b30571059071164c3e45ab9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:42</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_263b4f533b305b1059071164c3e45af7"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_263b4f533b305b1059071164c3e45af7"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>ebb1ec91a3f54cceb9ce4273fdefd34d</sys_id>
+        <latest_snapshot>263b4f533b305b1059071164c3e45af7</latest_snapshot>
+        <compiler_build>glide-zurich-07-01-2025__patch12aw48-11-20-2026_11-23-2026_1631.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=ebb1ec91a3f54cceb9ce4273fdefd34d^sys_idNOT IN073b8f533b305b1059071164c3e45aea"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.OncePerRecord</binding_strategy>
+        <plan>{"type":"PlanProxy","persistor":{"@class":".ChunkingPlanPersistor","table":"sys_flow_trigger_plan","id":"073b8f533b305b1059071164c3e45aea","name":"plan","plan_signature":null}}</plan>
+        <plan_id>ebb1ec91a3f54cceb9ce4273fdefd34d</plan_id>
+        <snapshot>d6fc03d73b305b1059071164c3e45a04</snapshot>
+        <sys_created_by>Dhruv Agrawal Auctor Connection</sys_created_by>
+        <sys_created_on>2026-12-02 09:18:44</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>073b8f533b305b1059071164c3e45aea</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>Dhruv Agrawal Auctor Connection</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:18:44</sys_updated_on>
+        <trigger display_value="">473b8f533b305b1059071164c3e45ae7</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=ebb1ec91a3f54cceb9ce4273fdefd34d"/>
+</record_update>
